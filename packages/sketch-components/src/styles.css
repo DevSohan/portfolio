@@ -1,0 +1,20 @@
+/* Import once in the consuming application. All styles are scoped to sketch components. */
+.sketch-heading, .sketch-paragraph, .sketch-button, .sketch-input, .sketch-label, .sketch-link, .sketch-card { font-family: 'Comic Sans MS', 'Segoe Print', 'Bradley Hand', cursive; color: #24221f; box-sizing: border-box; }
+.sketch-heading { line-height: 1.15; letter-spacing: -.025em; margin: 0 0 .45em; }
+.sketch-heading--1 { font-size: 3rem; } .sketch-heading--2 { font-size: 2.4rem; } .sketch-heading--3 { font-size: 1.9rem; } .sketch-heading--4 { font-size: 1.5rem; } .sketch-heading--5 { font-size: 1.25rem; } .sketch-heading--6 { font-size: 1rem; }
+.sketch-paragraph { font-size: 1rem; line-height: 1.7; margin: 0 0 1em; }
+.sketch-button, .sketch-input, .sketch-card { border: 2px solid #34312c; border-radius: 3px 8px 4px 7px / 7px 3px 8px 4px; background: #fffefa; box-shadow: 2px 3px 0 #b8b2a7; }
+.sketch-button { cursor: pointer; font-size: 1rem; font-weight: 700; padding: .65em 1.2em; transition: transform .12s, box-shadow .12s; }
+.sketch-button--primary { background: #30302d; color: #fffefa; }
+.sketch-button--ghost { border-color: transparent; background: transparent; box-shadow: none; }
+.sketch-button:hover:not(:disabled) { transform: translate(-1px,-1px); box-shadow: 3px 4px 0 #999187; }
+.sketch-button:active:not(:disabled) { transform: translate(2px,2px); box-shadow: none; }
+.sketch-button:disabled, .sketch-input:disabled { opacity: .48; cursor: not-allowed; }
+.sketch-button:focus-visible, .sketch-input:focus-visible, .sketch-link:focus-visible { outline: 3px solid #507a99; outline-offset: 3px; }
+.sketch-input { display: block; font-size: 1rem; padding: .65em .8em; width: 100%; max-width: 28rem; }
+.sketch-input[aria-invalid='true'] { border-color: #a63f35; box-shadow: 2px 3px 0 #dfb4aa; }
+.sketch-textarea { min-height: 7rem; resize: vertical; }
+.sketch-label { display: inline-block; font-weight: 700; margin-bottom: .4rem; }
+.sketch-link { text-decoration: underline wavy #71695d 1px; text-underline-offset: .25em; }
+.sketch-link:hover { color: #645741; }
+.sketch-card { padding: 1.5rem; }

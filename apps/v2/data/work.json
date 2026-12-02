@@ -1,0 +1,58 @@
+[
+  {
+    "name": "Engel & Völkers Technology",
+    "role": "Software Engineer",
+    "date": "May 2026 — Present",
+    "description": "Building customer-facing experiences, backend services and AI-powered workflows with end-to-end product ownership.",
+    "tags": ["Next.js", "NestJS", "AI & MCP"],
+    "detail": "Hamburg, Germany"
+  },
+  {
+    "name": "Engel & Völkers Technology",
+    "role": "Junior Software Engineer (Frontend)",
+    "date": "Nov 2024 — May 2026",
+    "description": "Developed a scalable platform supporting more than 30,000 pages and millions of monthly users, alongside reusable content components.",
+    "tags": ["TypeScript", "React", "Next.js"],
+    "detail": "Hamburg, Germany"
+  },
+  {
+    "name": "hsp Handels-Software-Partner",
+    "role": "Junior Software Developer",
+    "date": "Jan 2024 — May 2024",
+    "description": "Built custom WordPress experiences, extended APIs and improved page performance.",
+    "tags": ["WordPress", "PHP", "Performance"],
+    "detail": "Hamburg, Germany"
+  },
+  {
+    "name": "hsp Handels-Software-Partner",
+    "role": "Working Student Software Developer",
+    "date": "May 2023 — Dec 2023",
+    "description": "Developed and extended WordPress themes and features.",
+    "tags": ["WordPress", "Web development"],
+    "detail": "Hamburg, Germany"
+  },
+  {
+    "name": "Digital City Science",
+    "role": "Technical Research Assistant",
+    "date": "Mar 2022 — Mar 2023",
+    "description": "Supported technical research in digital city science and data science.",
+    "tags": ["Data Science", "HumHub"],
+    "detail": "Hamburg, Germany"
+  },
+  {
+    "name": "Benpreiss",
+    "role": "React Developer Intern",
+    "date": "May 2022 — Sep 2022",
+    "description": "Developed frontend features using Next.js, React, TypeScript and Tailwind CSS with Strapi as the backend.",
+    "tags": ["React", "TypeScript", "Strapi"],
+    "detail": "Hamburg, Germany"
+  },
+  {
+    "name": "MediStart Deutschland GmbH & Co. KG",
+    "role": "WordPress Developer",
+    "date": "May 2020 — Jul 2021",
+    "description": "Worked as a part-time WordPress developer while studying.",
+    "tags": ["WordPress", "PHP", "HTML"],
+    "detail": "Hambburg, Germany"
+  }
+]

@@ -1,0 +1,35 @@
+[
+  {
+    "name": "ElectroLines",
+    "type": "MASTER’S THESIS · AUGMENTED REALITY",
+    "description": "An AR application for scanning rooms and visualizing electrical networks for verification.",
+    "tags": "Swift / RoomPlan / RealityKit / ARKit",
+    "illustration": {
+      "kind": "cube",
+      "symbol": "⌗",
+      "label": "SPACE + SYSTEMS"
+    }
+  },
+  {
+    "name": "Kamalashila",
+    "type": "LEARNING PLATFORM · WEB",
+    "description": "A multilingual learning experience with courses, authentication, filters and e-commerce.",
+    "tags": "Next.js / TypeScript / Strapi",
+    "illustration": {
+      "kind": "book",
+      "symbol": "✳",
+      "label": "LEARN SOMETHING NEW"
+    }
+  },
+  {
+    "name": "StudyDoc",
+    "type": "APPLICATION PORTAL · WEB",
+    "description": "An application portal with user management, document workflows and application filters.",
+    "tags": "PHP / WooCommerce / MySQL",
+    "illustration": {
+      "kind": "document",
+      "symbol": "≋",
+      "label": "THE LITTLE DETAILS"
+    }
+  }
+]

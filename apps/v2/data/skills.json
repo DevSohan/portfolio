@@ -1,0 +1,104 @@
+[
+  {
+    "category": "Programming",
+    "items": [
+      "TypeScript",
+      "JavaScript",
+      "Python",
+      "SQL",
+      "Rust",
+      "PHP",
+      "Swift"
+    ]
+  },
+  {
+    "category": "Frontend",
+    "items": [
+      "React",
+      "Next.js",
+      "Tailwind CSS",
+      "HTML",
+      "CSS",
+      "SCSS",
+      "Bootstrap"
+    ]
+  },
+  {
+    "category": "Backend & databases",
+    "items": [
+      "Node.js",
+      "NestJS",
+      "REST APIs",
+      "GraphQL",
+      "Spring Boot",
+      "Flask",
+      "Django",
+      "PostgreSQL",
+      "PostGIS",
+      "MySQL",
+      "MongoDB",
+      "SQLite",
+      "MariaDB"
+    ]
+  },
+  {
+    "category": "AI & agentic development",
+    "items": [
+      "LLM Integration",
+      "Prompt Engineering",
+      "Model Context Protocol (MCP)",
+      "OpenAI Codex",
+      "Cursor",
+      "Claude Code",
+      "Custom AI Plugins",
+      "Tool-use Patterns",
+      "AI-powered Workflow Automation"
+    ]
+  },
+  {
+    "category": "Cloud, DevOps & security",
+    "items": [
+      "Google Cloud Platform (GCP)",
+      "Vercel",
+      "Docker",
+      "Kubernetes",
+      "Terraform",
+      "HashiCorp Vault",
+      "Cloudflare",
+      "GitHub Actions",
+      "GitLab CI/CD",
+      "Secrets Management"
+    ]
+  },
+  {
+    "category": "Testing & observability",
+    "items": ["Playwright", "Jest", "Cypress", "SonarQube", "Datadog"]
+  },
+  {
+    "category": "Development tools & CMS",
+    "items": [
+      "Git",
+      "GitHub",
+      "GitLab",
+      "Turborepo",
+      "pnpm",
+      "Jira",
+      "Miro",
+      "Storyblok",
+      "Strapi",
+      "Directus",
+      "WordPress"
+    ]
+  },
+  {
+    "category": "Engineering practices",
+    "items": [
+      "Product Engineering",
+      "End-to-End Feature Ownership",
+      "Cross-functional Collaboration",
+      "Agile Development",
+      "API Design",
+      "OOP"
+    ]
+  }
+]

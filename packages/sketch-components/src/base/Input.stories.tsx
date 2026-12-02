@@ -1,0 +1,10 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Input, Label } from './index';
+const meta = { title: 'Base/Input', component: Input, args: { placeholder: 'Write something…', 'aria-label': 'Your idea' } } satisfies Meta<typeof Input>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+export const Empty: Story = {};
+export const Filled: Story = { args: { defaultValue: 'A bright idea' } };
+export const Disabled: Story = { args: { disabled: true, defaultValue: 'Unavailable' } };
+export const Invalid: Story = { args: { 'aria-invalid': true, defaultValue: 'Invalid value' } };
+export const WithLabel: Story = { render: (args) => <><Label htmlFor="idea">Your idea</Label><Input {...args} id="idea" /></> };
