@@ -12,7 +12,7 @@ The workflow runs three dependent jobs: `validate`, `image`, and `deploy`. Valid
 2. Use your existing VPS SSH user. Ensure its SSH key is authorized, it can create `~/portfolio-v2`, and it can run `docker` and `docker compose` without an interactive password. Docker access is effectively root-equivalent. Do not put a private key in the repository.
 3. Point the domain's DNS to the VPS and add a site block to your existing Caddy configuration. See **Caddy configuration** below. Keep the existing sites and HTTPS configuration intact; do not expose the app port publicly.
 4. Confirm GHCR pull access as that same VPS user. Images in a private GHCR package require a GitHub token with `read:packages` and access to the package. Run `docker login ghcr.io -u YOUR_GITHUB_USER` interactively on the VPS and enter the token through the password prompt; Docker stores credentials for this user. For a public package, no login is needed. The first Actions run creates the package; grant access or make it public before the deploy step pulls it. A failed first deployment can be retried with **Run workflow** on `main`.
-5. In GitHub, create an environment named `production`. Add environment secrets `VPS_HOST` (hostname or IP), `VPS_USER`, `VPS_SSH_KEY` (the existing VPS user's private key, including header and footer), and `VPS_KNOWN_HOSTS` (the complete verified known_hosts line for the host and SSH port). Add environment variables `VPS_SSH_PORT` and `VPS_APP_PORT` if they differ from `22` and `3001`.
+5. In GitHub, create an environment named `production`. Add environment secrets `VPS_HOST` (hostname or IP), `VPS_USER`, `VPS_SSH_KEY` (the existing VPS user's private key, including header and footer), and `VPS_KNOWN_HOSTS` (the complete verified known_hosts line for the host and SSH port). Add environment variables `VPS_SSH_PORT` and `VPS_APP_PORT` if they differ from `22` and `3002`.
 6. Obtain the server's SSH host key fingerprint through a trusted channel, then compare it to the output of `ssh-keyscan -p PORT HOST` and `ssh-keygen -lf` locally before storing the matching known_hosts line. For a non-default port, the line must use `[hostname]:port`. The workflow rejects unknown or changed host keys.
 
 The `production` environment can be restricted to the `main` branch and optionally protected by an approval rule. The workflow itself only deploys `main`, including manual runs. `GITHUB_TOKEN` publishes the package; the VPS does not receive that token.
@@ -23,7 +23,7 @@ For Caddy running directly on the VPS, add a new site block to its existing Cadd
 
 ```caddyfile
 portfolio.example.com {
-    reverse_proxy 127.0.0.1:3001
+    reverse_proxy 127.0.0.1:3002
 }
 ```
 
@@ -36,7 +36,7 @@ sudo caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
 sudo systemctl reload caddy
 ```
 
-Use your installation's actual configuration path and reload method if different. Once the app is deployed, check `curl -I http://127.0.0.1:3001/` on the VPS and then visit the HTTPS domain. A 502 before the first successful deployment is expected because the upstream is not running yet.
+Use your installation's actual configuration path and reload method if different. Once the app is deployed, check `curl -I http://127.0.0.1:3002/` on the VPS and then visit the HTTPS domain. A 502 before the first successful deployment is expected because the upstream is not running yet.
 
 If Caddy runs in Docker rather than directly on the host, `127.0.0.1` refers to the Caddy container, not the VPS. The current loopback-only Compose binding is not reachable through Docker's host gateway; use an intentionally configured shared Docker network and proxy to the app service, or another verified private networking setup. Do not change the app port to a public binding as a shortcut.
 
@@ -48,7 +48,7 @@ For a manual rollback, use a previously deployed full commit SHA (the image must
 
 ```bash
 cd ~/portfolio-v2
-bash deploy.sh ghcr.io/devsohan/portfolio/v2:FULL_40_CHARACTER_COMMIT_SHA 3001
+bash deploy.sh ghcr.io/devsohan/portfolio/v2:FULL_40_CHARACTER_COMMIT_SHA 3002
 ```
 
 The script validates that the tag is a lowercase 40-character commit SHA, pulls before replacing the container, and checks container health and the local HTTP response. Image retention in GHCR must keep prior tags available. For first deployment failure, inspect logs and fix the issue before retrying. Do not use a tag from an untrusted source.
