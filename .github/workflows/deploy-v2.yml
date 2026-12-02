@@ -7,17 +7,15 @@ on:
 
 permissions:
   contents: read
-  packages: write
 
 concurrency:
   group: v2-production
   cancel-in-progress: false
 
 jobs:
-  build-and-deploy:
+  validate:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    environment: production
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -34,6 +32,32 @@ jobs:
         run: |
           pnpm --filter v2 lint
           pnpm --filter v2 build
+      - name: Package validated source
+        run: git archive --format=tar HEAD > "$RUNNER_TEMP/v2-source.tar"
+      - name: Upload source artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: v2-source
+          path: ${{ runner.temp }}/v2-source.tar
+          if-no-files-found: error
+          retention-days: 7
+
+  image:
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Download validated source
+        uses: actions/download-artifact@v4
+        with:
+          name: v2-source
+          path: ${{ runner.temp }}/source-artifact
+      - name: Extract source
+        run: |
+          mkdir -p source
+          tar -xf "$RUNNER_TEMP/source-artifact/v2-source.tar" -C source
       - name: Set image name
         id: image
         env:
@@ -53,8 +77,8 @@ jobs:
       - name: Build and publish image
         uses: docker/build-push-action@v6
         with:
-          context: .
-          file: apps/v2/Dockerfile
+          context: ./source
+          file: ./source/apps/v2/Dockerfile
           platforms: linux/amd64,linux/arm64
           push: true
           tags: ${{ steps.image.outputs.name }}
@@ -73,26 +97,64 @@ jobs:
           done
           docker logs "$container"
           exit 1
+      - name: Package deployment artifact
+        env:
+          IMAGE: ${{ steps.image.outputs.name }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/v2-release"
+          printf '%s\n' "$IMAGE" > "$RUNNER_TEMP/v2-release/image.txt"
+          cp source/deploy/v2/compose.yaml source/deploy/v2/deploy.sh "$RUNNER_TEMP/v2-release/"
+      - name: Upload deployment artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: v2-release
+          path: ${{ runner.temp }}/v2-release/
+          if-no-files-found: error
+          retention-days: 7
+
+  deploy:
+    needs: image
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Download deployment artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: v2-release
+          path: release
+      - name: Validate release image
+        env:
+          REPOSITORY: ${{ github.repository }}
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          image=$(cat release/image.txt)
+          expected="ghcr.io/${REPOSITORY,,}/v2:${COMMIT_SHA}"
+          [[ "$image" == "$expected" ]]
+          printf 'IMAGE=%s\n' "$image" >> "$GITHUB_ENV"
       - name: Configure SSH
         env:
           SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
           KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
         run: |
           install -d -m 700 ~/.ssh
-          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
+          printf '%s\n' "$SSH_KEY" | tr -d '\r' > ~/.ssh/id_ed25519
           printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
           chmod 600 ~/.ssh/id_ed25519 ~/.ssh/known_hosts
+          if ! ssh-keygen -y -P '' -f ~/.ssh/id_ed25519 > /dev/null 2>&1; then
+            echo 'VPS_SSH_KEY must contain a complete, unencrypted OpenSSH private key.' >&2
+            exit 1
+          fi
       - name: Deploy on VPS
         env:
           VPS_HOST: ${{ secrets.VPS_HOST }}
           VPS_USER: ${{ secrets.VPS_USER }}
           VPS_SSH_PORT: ${{ vars.VPS_SSH_PORT || '22' }}
           PORTFOLIO_PORT: ${{ vars.VPS_APP_PORT || '3001' }}
-          IMAGE: ${{ steps.image.outputs.name }}
         run: |
           set -euo pipefail
           [[ "$VPS_HOST" =~ ^[a-zA-Z0-9._:-]+$ && "$VPS_USER" =~ ^[a-z_][a-z0-9_-]*$ ]]
           [[ "$VPS_SSH_PORT" =~ ^[0-9]+$ && "$PORTFOLIO_PORT" =~ ^[0-9]+$ ]]
           ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -p "$VPS_SSH_PORT" "$VPS_USER@$VPS_HOST" 'mkdir -p ~/portfolio-v2'
-          scp -o BatchMode=yes -o StrictHostKeyChecking=yes -P "$VPS_SSH_PORT" deploy/v2/compose.yaml deploy/v2/deploy.sh "$VPS_USER@$VPS_HOST:portfolio-v2/"
+          scp -o BatchMode=yes -o StrictHostKeyChecking=yes -P "$VPS_SSH_PORT" release/compose.yaml release/deploy.sh "$VPS_USER@$VPS_HOST:portfolio-v2/"
           ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -p "$VPS_SSH_PORT" "$VPS_USER@$VPS_HOST" "bash ~/portfolio-v2/deploy.sh '$IMAGE' '$PORTFOLIO_PORT'"
