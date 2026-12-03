@@ -1,5 +1,10 @@
 import type { SectionContent } from "../data/content";
-import { Card, Heading, Paragraph } from "@portfolio/sketch-components";
+import {
+  Card,
+  Heading,
+  Paragraph,
+  SketchCarousel,
+} from "@portfolio/sketch-components";
 import type { SkillCategory } from "../data/types";
 
 export function Skills({
@@ -20,7 +25,14 @@ export function Skills({
         </div>
         <Paragraph>{data.description}</Paragraph>
       </div>
-      <div className="skills-grid">
+      <p className="swipe-hint" aria-hidden="true">
+        Swipe to explore →
+      </p>
+      <SketchCarousel
+        className="skills-grid mobile-slider"
+        label="Skills"
+        labels={skills.map((skill) => skill.category)}
+      >
         {skills.map(({ category, items }) => (
           <Card className="skills-card" key={category}>
             <Heading level={3}>{category}</Heading>
@@ -31,7 +43,7 @@ export function Skills({
             </ul>
           </Card>
         ))}
-      </div>
+      </SketchCarousel>
     </section>
   );
 }

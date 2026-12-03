@@ -1,4 +1,4 @@
-import { Card } from "@portfolio/sketch-components";
+import { Card, SketchSymbol } from "@portfolio/sketch-components";
 import type { Project } from "../data/types";
 
 type ProjectItemProps = { project: Project; index: number };
@@ -11,7 +11,11 @@ export function ProjectItem({ project, index }: ProjectItemProps) {
         aria-hidden="true"
       >
         <div className={project.illustration.kind}>
-          {project.illustration.symbol}
+          {project.illustration.symbol === "✳" ? (
+            <SketchSymbol kind="star" />
+          ) : (
+            project.illustration.symbol
+          )}
         </div>
         <span>{project.illustration.label}</span>
       </div>

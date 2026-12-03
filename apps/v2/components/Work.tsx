@@ -1,6 +1,10 @@
 import type { SectionContent } from "../data/content";
 import { WorkItem } from "./WorkItem";
-import { Heading, Paragraph } from "@portfolio/sketch-components";
+import {
+  Heading,
+  Paragraph,
+  SketchCarousel,
+} from "@portfolio/sketch-components";
 import type { WorkEntry } from "../data/types";
 
 export function Work({
@@ -21,11 +25,18 @@ export function Work({
         </div>
         <Paragraph>{data.description}</Paragraph>
       </div>
-      <div className="work-list">
+      <p className="swipe-hint" aria-hidden="true">
+        Swipe to explore →
+      </p>
+      <SketchCarousel
+        className="work-list mobile-slider"
+        label="Professional experience"
+        labels={work.map((job) => `${job.role} at ${job.name}`)}
+      >
         {work.map((job) => (
           <WorkItem key={`${job.name}-${job.role}`} job={job} />
         ))}
-      </div>
+      </SketchCarousel>
     </section>
   );
 }

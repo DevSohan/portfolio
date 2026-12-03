@@ -1,3 +1,4 @@
+import { SketchSymbol } from "@portfolio/sketch-components";
 import type { content } from "../data/content";
 export function SiteHeader({ data }: { data: typeof content.header }) {
   return (
@@ -18,7 +19,10 @@ export function SiteHeader({ data }: { data: typeof content.header }) {
         ))}
       </nav>
       <a className="header-contact" href={data.contact.href}>
-        {data.contact.label} <span aria-hidden="true">✳</span>
+        {data.contact.label}{" "}
+        <span aria-hidden="true">
+          <SketchSymbol kind="star" />
+        </span>
       </a>
     </header>
   );

@@ -1197,3 +1197,190 @@ body {
     font-size: clamp(2.5rem, 8vw, 4.5rem);
   }
 }
+
+@media (max-width: 480px) {
+  .site-header {
+    height: auto;
+    min-height: 80px;
+    padding: 18px 0;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .site-header nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .site-header nav a:nth-child(2) {
+    display: inline;
+  }
+  .art-label {
+    max-width: 70%;
+  }
+}
+
+/* The duplicated ticker group is used only for the mobile animation. */
+.ticker .ticker-track,
+.ticker .ticker-group,
+.ticker .ticker-item {
+  display: inline;
+  width: auto;
+  margin: 0;
+}
+.ticker .ticker-group:nth-child(2),
+.ticker .ticker-group:first-child .ticker-item:last-child .ticker-separator,
+.swipe-hint {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .hero-art {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 0;
+    gap: 12px;
+    padding: 28px 0 20px;
+  }
+  .art-label,
+  .art-caption {
+    position: static;
+    align-self: flex-start;
+    transform: none;
+    max-width: 100%;
+  }
+  .art-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .art-label span {
+    display: inline-flex;
+  }
+  .art-caption {
+    align-self: flex-end;
+  }
+  .desk-sketch {
+    display: block;
+    transform: none;
+  }
+
+  .ticker {
+    overflow: hidden;
+  }
+  .ticker .ticker-viewport {
+    width: 100%;
+    margin: 0;
+    overflow: hidden;
+  }
+  .ticker .ticker-track {
+    display: flex;
+    width: max-content;
+    margin: 0;
+    animation: ticker-scroll 28s linear infinite;
+  }
+  .ticker .ticker-viewport:focus .ticker-track,
+  .ticker .ticker-viewport:hover .ticker-track {
+    animation-play-state: paused;
+  }
+  .ticker .ticker-group,
+  .ticker .ticker-group:nth-child(2) {
+    display: flex;
+    width: auto;
+    margin: 0;
+  }
+  .ticker .ticker-item {
+    display: flex;
+    flex: 0 0 50vw;
+    width: 50vw;
+    min-width: 0;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    white-space: nowrap;
+    text-align: center;
+    padding: 0 20px;
+    font-size: clamp(10px, 2.8vw, 12px);
+  }
+  .ticker .ticker-item .ticker-separator,
+  .ticker .ticker-group:first-child .ticker-item:last-child .ticker-separator {
+    display: block;
+    position: absolute;
+    right: 0;
+    transform: translateX(50%);
+    margin: 0;
+    font-size: 17px;
+    line-height: 1;
+  }
+  @keyframes ticker-scroll {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  .swipe-hint {
+    display: block;
+    margin: -35px 0 16px;
+    font: 14px var(--hand);
+    color: #555e60;
+  }
+  .mobile-slider {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 88%);
+    grid-template-columns: none;
+    gap: 18px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 2px;
+    padding: 3px 6px 16px 2px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .mobile-slider > * {
+    scroll-snap-align: start;
+    min-width: 0;
+  }
+  .work-list .work-row,
+  .work-list .work-row:last-child {
+    display: block;
+    border: 2px solid var(--ink);
+    border-radius: 5px 12px 6px 10px;
+    padding: 16px;
+    background: var(--paper);
+    box-shadow: 4px 4px 0 #c0c7bf;
+  }
+  .work-list .work-detail {
+    text-align: left;
+    margin-top: 16px;
+  }
+  .project-card .project-body,
+  .skills-card.sketch-card {
+    padding: 16px;
+  }
+  .mobile-slider:focus-visible {
+    outline: 3px solid #507a99;
+    outline-offset: 3px;
+  }
+}
+@media (max-width: 600px) and (prefers-reduced-motion: reduce) {
+  .ticker .ticker-viewport {
+    overflow-x: auto;
+  }
+  .ticker .ticker-track {
+    animation: none;
+  }
+  .ticker .ticker-group:nth-child(2) {
+    display: none;
+  }
+  .ticker .ticker-group:first-child .ticker-item:last-child .ticker-separator {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  .work-list.mobile-slider,
+  .project-grid.mobile-slider,
+  .skills-grid.mobile-slider {
+    grid-auto-columns: 100%;
+  }
+}

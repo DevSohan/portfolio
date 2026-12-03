@@ -1,6 +1,10 @@
 import type { SectionContent } from "../data/content";
 import { ProjectItem } from "./ProjectItem";
-import { Heading, Paragraph } from "@portfolio/sketch-components";
+import {
+  Heading,
+  Paragraph,
+  SketchCarousel,
+} from "@portfolio/sketch-components";
 import type { Project } from "../data/types";
 
 export function Projects({
@@ -22,11 +26,18 @@ export function Projects({
           </div>
           <Paragraph>{data.description}</Paragraph>
         </div>
-        <div className="project-grid">
+        <p className="swipe-hint" aria-hidden="true">
+          Swipe to explore →
+        </p>
+        <SketchCarousel
+          className="project-grid mobile-slider"
+          label="Projects"
+          labels={projects.map((project) => project.name)}
+        >
           {projects.map((project, i) => (
             <ProjectItem key={project.name} project={project} index={i} />
           ))}
-        </div>
+        </SketchCarousel>
       </div>
     </section>
   );

@@ -3,6 +3,7 @@ import {
   Paragraph,
   Link,
   SketchDesk,
+  SketchSymbol,
 } from "@portfolio/sketch-components";
 import type { content } from "../data/content";
 export function Hero({ data }: { data: typeof content.hero }) {
@@ -11,7 +12,7 @@ export function Hero({ data }: { data: typeof content.hero }) {
       <div className="hero-copy">
         <div className="eyebrow">
           <span className="asterisk" aria-hidden="true">
-            ✳
+            <SketchSymbol kind="star" />
           </span>{" "}
           {data.eyebrow} <span className="eyebrow-line" /> {data.location}
         </div>
@@ -36,7 +37,10 @@ export function Hero({ data }: { data: typeof content.hero }) {
       </div>
       <div className="hero-art">
         <div className="art-label" aria-hidden="true">
-          {data.artLabel} <span>↘</span>
+          {data.artLabel}{" "}
+          <span>
+            <SketchSymbol kind="arrow" />
+          </span>
         </div>
         <SketchDesk className="desk-sketch" />
         <div className="art-caption" aria-hidden="true">
