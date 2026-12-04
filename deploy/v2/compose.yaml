@@ -4,3 +4,12 @@ services:
     restart: unless-stopped
     ports:
       - "127.0.0.1:${PORTFOLIO_PORT:-3002}:3000"
+    networks:
+      caddy:
+        aliases:
+          - portfolio-v2
+
+networks:
+  caddy:
+    external: true
+    name: devsohan

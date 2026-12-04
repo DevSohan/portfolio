@@ -19,26 +19,24 @@ The `production` environment can be restricted to the `main` branch and optional
 
 ## Caddy configuration
 
-For Caddy running directly on the VPS, add a new site block to its existing Caddyfile (commonly `/etc/caddy/Caddyfile`). Replace the example domain and use the same port as `VPS_APP_PORT`:
+Caddy runs in Docker on the existing external `devsohan` network. The deployment attaches the portfolio container to that network with the alias `portfolio-v2`; the network must already exist and Caddy must be connected to it. It also retains `127.0.0.1:3002` on the host for deployment health checks.
+
+Add or update the `devsohan.com` block in your existing Caddyfile:
 
 ```caddyfile
-portfolio.example.com {
-    reverse_proxy 127.0.0.1:3002
+devsohan.com {
+    reverse_proxy portfolio-v2:3000
 }
 ```
 
-Keep all existing site blocks. If this domain already has a block, add or update its `reverse_proxy` directive instead of creating a duplicate. Ensure the domain's A record points to the VPS, any AAAA record points to a working IPv6 address on the VPS, and ports 80 and 443 can reach Caddy. Caddy normally obtains and renews HTTPS certificates automatically for a public domain and redirects HTTP to HTTPS, subject to your existing configuration and certificate challenge setup. The app container binds only to host loopback.
-
-For a typical systemd installation, validate the full configuration before reloading:
+Port 3000 is the app's internal container port; do not use host port 3002 from inside the Caddy container. Keep your other site blocks intact. Validate and reload using the paths for your installation, for example:
 
 ```bash
-sudo caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
-sudo systemctl reload caddy
+docker exec einbuergerungstest-caddy-1 caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
+docker exec einbuergerungstest-caddy-1 caddy reload --config /etc/caddy/Caddyfile --adapter caddyfile
 ```
 
-Use your installation's actual configuration path and reload method if different. Once the app is deployed, check `curl -I http://127.0.0.1:3002/` on the VPS and then visit the HTTPS domain. A 502 before the first successful deployment is expected because the upstream is not running yet.
-
-If Caddy runs in Docker rather than directly on the host, `127.0.0.1` refers to the Caddy container, not the VPS. The current loopback-only Compose binding is not reachable through Docker's host gateway; use an intentionally configured shared Docker network and proxy to the app service, or another verified private networking setup. Do not change the app port to a public binding as a shortcut.
+After deployment, verify the host endpoint with `curl -I http://127.0.0.1:3002/` and open `https://devsohan.com`. A successful host health check does not verify connectivity from Caddy; inspect Caddy logs if the domain returns 502. If a previously created `~/portfolio-v2/compose.override.yaml` defines network settings, review it: Compose merges that file with the deployed configuration. Remove or update duplicate network settings only after checking any other customizations it contains.
 
 ## Operation and rollback
 

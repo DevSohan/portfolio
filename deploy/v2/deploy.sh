@@ -9,6 +9,10 @@ port=${2:?port required}
 cd "$(dirname "$0")"
 export PORTFOLIO_PORT="$port" PORTFOLIO_IMAGE="$image"
 project=portfolio-v2
+if ! docker network inspect devsohan >/dev/null 2>&1; then
+  echo 'Required Caddy network devsohan does not exist or is inaccessible.' >&2
+  exit 1
+fi
 old_container=$(docker compose -p "$project" ps -q web)
 old_image=''
 if [[ -n "$old_container" ]]; then old_image=$(docker inspect --format '{{.Config.Image}}' "$old_container"); fi
